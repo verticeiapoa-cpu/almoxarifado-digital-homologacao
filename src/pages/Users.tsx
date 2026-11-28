@@ -48,7 +48,7 @@ export default function UsersPage() {
 
   if (!isAdmin) {
     return (
-      <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-8 text-center">
+      <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-8 text-center">
         <Shield className="w-12 h-12 text-slate-300 mx-auto mb-3" />
         <h3 className="text-lg font-semibold text-slate-800">Acesso Restrito</h3>
         <p className="text-slate-500 text-sm mt-1">
@@ -168,7 +168,7 @@ export default function UsersPage() {
         </div>
         <button
           onClick={() => setIsNewUserModalOpen(true)}
-          className="flex items-center gap-2 px-4 py-2 bg-[#2bb2c8] text-white rounded-lg font-medium hover:bg-[#2198ac] transition-colors shadow-sm self-start sm:self-auto"
+          className="flex items-center gap-2 px-4 py-2 bg-[#1d5fd1] text-white rounded-lg font-medium hover:bg-[#164eb0] transition-colors shadow-sm self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           Convidar / Vincular Usuário
@@ -177,15 +177,15 @@ export default function UsersPage() {
 
       {loading ? (
         <div className="flex justify-center items-center py-12">
-          <div className="w-8 h-8 border-4 border-slate-200 border-t-[#2bb2c8] rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-slate-200 border-t-[#1d5fd1] rounded-full animate-spin" />
         </div>
       ) : usersList.length === 0 ? (
-        <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-12 text-center">
+        <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-12 text-center">
           <UsersIcon className="w-12 h-12 text-slate-300 mx-auto mb-3" />
           <p className="text-slate-600 font-medium">Nenhum usuário cadastrado.</p>
         </div>
       ) : (
-        <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
               <thead className="bg-slate-50 text-slate-500 font-medium border-b border-slate-200">
@@ -217,7 +217,7 @@ export default function UsersPage() {
                             <Shield className="w-3 h-3" /> Administrador
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-cyan-100 text-cyan-800">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">
                             <Building2 className="w-3 h-3" /> Almoxarife
                           </span>
                         )}
@@ -263,7 +263,7 @@ export default function UsersPage() {
       )}
 
       {invitations.some(invitation => invitation.status === 'pending') && (
-        <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
           <div className="px-6 py-4 border-b border-slate-200">
             <h3 className="font-semibold text-slate-900">Convites pendentes</h3>
             <p className="text-xs text-slate-500 mt-1">O acesso será ativado somente quando o e-mail convidado entrar com o Google.</p>
@@ -287,7 +287,7 @@ export default function UsersPage() {
       {/* Edit User Permissions Modal */}
       {editingUser && (
         <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 border border-slate-200">
+          <div className="bg-white rounded-lg shadow-xl max-w-lg w-full p-6 border border-slate-200">
             <div className="flex justify-between items-start mb-4">
               <div>
                 <h3 className="text-lg font-semibold text-slate-900">Gerenciar Acesso do Usuário</h3>
@@ -311,7 +311,7 @@ export default function UsersPage() {
                     className={cn(
                       "p-3 rounded-lg border text-left transition-all",
                       editingUser.role === 'admin' 
-                        ? "border-[#2bb2c8] bg-[#f0fbfd] text-slate-900 ring-1 ring-[#2bb2c8]" 
+                        ? "border-[#1d5fd1] bg-[#f0f5fd] text-slate-900 ring-1 ring-[#1d5fd1]" 
                         : "border-slate-200 hover:bg-slate-50 text-slate-600"
                     )}
                   >
@@ -328,13 +328,13 @@ export default function UsersPage() {
                     className={cn(
                       "p-3 rounded-lg border text-left transition-all",
                       editingUser.role === 'storekeeper' 
-                        ? "border-[#2bb2c8] bg-[#f0fbfd] text-slate-900 ring-1 ring-[#2bb2c8]" 
+                        ? "border-[#1d5fd1] bg-[#f0f5fd] text-slate-900 ring-1 ring-[#1d5fd1]" 
                         : "border-slate-200 hover:bg-slate-50 text-slate-600",
                       editingUser.email === ADMIN_EMAIL && 'opacity-50 cursor-not-allowed'
                     )}
                   >
                     <div className="font-semibold text-sm flex items-center gap-1.5">
-                      <Building2 className="w-4 h-4 text-cyan-600" /> Almoxarife
+                      <Building2 className="w-4 h-4 text-blue-600" /> Almoxarife
                     </div>
                     <p className="text-xs text-slate-500 mt-1">Acesso restrito apenas aos canteiros selecionados abaixo.</p>
                   </button>
@@ -372,7 +372,7 @@ export default function UsersPage() {
                               type="checkbox"
                               checked={isAssigned || false}
                               onChange={() => handleToggleObra(obra.id, editingUser.assignedObraIds || [], false)}
-                              className="w-4 h-4 text-[#2bb2c8] border-slate-300 rounded focus:ring-[#2bb2c8]"
+                              className="w-4 h-4 text-[#1d5fd1] border-slate-300 rounded focus:ring-[#1d5fd1]"
                             />
                           </label>
                         );
@@ -397,7 +397,7 @@ export default function UsersPage() {
               <button
                 type="button"
                 onClick={handleSaveEdit}
-                className="px-5 py-2 bg-[#2bb2c8] text-white font-medium hover:bg-[#2198ac] rounded-lg transition-colors text-sm"
+                className="px-5 py-2 bg-[#1d5fd1] text-white font-medium hover:bg-[#164eb0] rounded-lg transition-colors text-sm"
               >
                 Salvar Permissões
               </button>
@@ -409,7 +409,7 @@ export default function UsersPage() {
       {/* Pre-register / Invite User Modal */}
       {isNewUserModalOpen && (
         <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
-          <form onSubmit={handleCreatePreRegisteredUser} className="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 border border-slate-200">
+          <form onSubmit={handleCreatePreRegisteredUser} className="bg-white rounded-lg shadow-xl max-w-lg w-full p-6 border border-slate-200">
             <div className="flex justify-between items-start mb-4">
               <div>
                 <h3 className="text-lg font-semibold text-slate-900">Novo Almoxarife / Usuário</h3>
@@ -433,7 +433,7 @@ export default function UsersPage() {
                   placeholder="Ex: Carlos Almoxarifado"
                   value={newUserData.name}
                   onChange={(e) => setNewUserData({ ...newUserData, name: e.target.value })}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#2bb2c8]"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1d5fd1]"
                 />
               </div>
 
@@ -445,7 +445,7 @@ export default function UsersPage() {
                   placeholder="usuario@gmail.com ou email corporativo"
                   value={newUserData.email}
                   onChange={(e) => setNewUserData({ ...newUserData, email: e.target.value })}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#2bb2c8]"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1d5fd1]"
                 />
                 <p className="text-xs text-slate-400 mt-1">
                   Quando esse e-mail fizer login pela primeira vez com o Google, já herdará os acessos configurados aqui.
@@ -457,7 +457,7 @@ export default function UsersPage() {
                 <select
                   value={newUserData.role}
                   onChange={(e) => setNewUserData({ ...newUserData, role: e.target.value as UserRole })}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#2bb2c8]"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1d5fd1]"
                 >
                   <option value="storekeeper">Almoxarife (Acesso a obras específicas)</option>
                   <option value="admin">Administrador (Acesso irrestrito a todas as obras)</option>
@@ -479,7 +479,7 @@ export default function UsersPage() {
                             type="checkbox"
                             checked={isChecked}
                             onChange={() => handleToggleObra(obra.id, newUserData.assignedObraIds, true)}
-                            className="w-4 h-4 text-[#2bb2c8] border-slate-300 rounded focus:ring-[#2bb2c8]"
+                            className="w-4 h-4 text-[#1d5fd1] border-slate-300 rounded focus:ring-[#1d5fd1]"
                           />
                         </label>
                       );
@@ -499,7 +499,7 @@ export default function UsersPage() {
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 bg-[#2bb2c8] text-white font-medium hover:bg-[#2198ac] rounded-lg transition-colors text-sm"
+                className="px-5 py-2 bg-[#1d5fd1] text-white font-medium hover:bg-[#164eb0] rounded-lg transition-colors text-sm"
               >
                 Cadastrar Usuário
               </button>

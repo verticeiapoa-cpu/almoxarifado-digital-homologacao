@@ -575,7 +575,7 @@ export default function NewDelivery() {
 
   if (showSuccess) {
     return (
-      <div className="flex flex-col items-center justify-center py-12 bg-white rounded-xl shadow-sm border border-slate-200">
+      <div className="flex flex-col items-center justify-center py-12 bg-white rounded-lg shadow-sm border border-slate-200">
         <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
           <CheckCircle2 className="w-8 h-8 text-green-600" />
         </div>
@@ -597,7 +597,7 @@ export default function NewDelivery() {
           <button 
             type="button"
             onClick={resetForm}
-            className="px-4 py-2 bg-[#2bb2c8] text-white rounded-lg font-medium hover:bg-[#2198ac] transition-colors shadow-sm"
+            className="px-4 py-2 bg-[#1d5fd1] text-white rounded-lg font-medium hover:bg-[#164eb0] transition-colors shadow-sm"
           >
             Nova Entrega
           </button>
@@ -659,7 +659,7 @@ export default function NewDelivery() {
                     Nome do Empregado
                   </label>
                   {activeObra && (
-                    <span className="text-xs text-[#2bb2c8] font-medium">
+                    <span className="text-xs text-[#1d5fd1] font-medium">
                       Filtrando: {activeObra.name}
                     </span>
                   )}
@@ -668,7 +668,7 @@ export default function NewDelivery() {
                   value={employeeId}
                   onChange={handleEmployeeChange}
                   className={cn(
-                    "w-full px-3 py-2.5 sm:py-2 bg-white border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2bb2c8] focus:border-transparent text-sm min-h-[44px]",
+                    "w-full px-3 py-2.5 sm:py-2 bg-white border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1d5fd1] focus:border-transparent text-sm min-h-[44px]",
                     errors.employeeId ? "border-red-500" : "border-slate-300"
                   )}
                 >
@@ -717,7 +717,7 @@ export default function NewDelivery() {
                 type="button"
                 onClick={addItem}
                 disabled={items.length >= MAX_DELIVERY_ITEMS}
-                className="flex items-center gap-1.5 text-sm font-medium text-[#2bb2c8] hover:text-[#2198ac] transition-colors p-2 -mr-2 disabled:opacity-40 disabled:cursor-not-allowed"
+                className="flex items-center gap-1.5 text-sm font-medium text-[#1d5fd1] hover:text-[#164eb0] transition-colors p-2 -mr-2 disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <Plus className="w-4 h-4" />
                 Adicionar Item
@@ -745,7 +745,7 @@ export default function NewDelivery() {
                       value={item.ca}
                       id={`item-ca-${index}`} readOnly
                       placeholder="Ex: 36982"
-                      className="w-full px-3 py-2.5 sm:py-2 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2bb2c8] text-sm min-h-[44px]"
+                      className="w-full px-3 py-2.5 sm:py-2 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1d5fd1] text-sm min-h-[44px]"
                     />
                   </div>
 
@@ -775,7 +775,7 @@ export default function NewDelivery() {
                         const val = e.target.value;
                         handleItemChange(index, 'quantity', val === '' ? '' : Number(val));
                       }}
-                      className="w-full px-3 py-2.5 sm:py-2 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2bb2c8] text-sm min-h-[44px]"
+                      className="w-full px-3 py-2.5 sm:py-2 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1d5fd1] text-sm min-h-[44px]"
                     />
                   </div>
                 </div>
@@ -819,7 +819,7 @@ export default function NewDelivery() {
                   setAcceptedTerms(event.target.checked);
                   setErrors(prev => ({ ...prev, consent: '' }));
                 }}
-                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#2bb2c8]"
+                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#1d5fd1]"
               />
               <span>Declaro que recebi os EPIs relacionados, fui orientado quanto ao uso, guarda e conservação e confirmo a assinatura feita nesta tela.</span>
             </label>

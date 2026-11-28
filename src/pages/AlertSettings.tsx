@@ -34,7 +34,7 @@ export default function AlertSettings() {
   }, [profile, isAdmin]);
 
   if (!isAdmin) {
-    return <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-8 text-center"><ShieldAlert className="w-12 h-12 text-slate-300 mx-auto mb-3" /><h3 className="text-lg font-semibold text-slate-800">Acesso restrito</h3><p className="text-sm text-slate-500 mt-1">Apenas administradores podem configurar os alertas.</p></div>;
+    return <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-8 text-center"><ShieldAlert className="w-12 h-12 text-slate-300 mx-auto mb-3" /><h3 className="text-lg font-semibold text-slate-800">Acesso restrito</h3><p className="text-sm text-slate-500 mt-1">Apenas administradores podem configurar os alertas.</p></div>;
   }
 
   const handleSubmit = async (event: React.FormEvent) => {
@@ -62,7 +62,7 @@ export default function AlertSettings() {
     }
   };
 
-  if (loading) return <div className="flex justify-center py-12"><div className="w-8 h-8 border-4 border-slate-200 border-t-[#2bb2c8] rounded-full animate-spin" /></div>;
+  if (loading) return <div className="flex justify-center py-12"><div className="w-8 h-8 border-4 border-slate-200 border-t-[#1d5fd1] rounded-full animate-spin" /></div>;
 
   return (
     <div className="flex flex-col gap-6">

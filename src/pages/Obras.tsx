@@ -188,7 +188,7 @@ export default function Obras() {
 
   if (!isAdmin) {
     return (
-      <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-8 text-center">
+      <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-8 text-center">
         <ShieldAlert className="w-12 h-12 text-slate-300 mx-auto mb-3" />
         <h3 className="text-lg font-semibold text-slate-800">Acesso Restrito</h3>
         <p className="text-sm text-slate-500 mt-1">Apenas administradores podem gerenciar obras.</p>
@@ -207,7 +207,7 @@ export default function Obras() {
         {!isFormOpen && (
           <button 
             onClick={openForm}
-            className="flex items-center gap-2 px-4 py-2 bg-[#2bb2c8] text-white rounded-lg font-medium hover:bg-[#2198ac] transition-colors shadow-sm"
+            className="flex items-center gap-2 px-4 py-2 bg-[#1d5fd1] text-white rounded-lg font-medium hover:bg-[#164eb0] transition-colors shadow-sm"
           >
             <Plus className="w-4 h-4" />
             Nova Obra
@@ -215,8 +215,8 @@ export default function Obras() {
         )}
       </div>
 
-      {success && <div role="status" className="rounded-xl bg-emerald-50 p-4 text-emerald-800">{success}</div>}
-      {error && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-red-900">
+      {success && <div role="status" className="rounded-lg bg-emerald-50 p-4 text-emerald-800">{success}</div>}
+      {error && <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-900">
         <p className="font-semibold">{error.message}</p>
         <p className="mt-2 text-sm">Código: <strong>{error.code}</strong></p>
         <details className="mt-3 text-sm"><summary className="cursor-pointer font-medium">Detalhes para suporte</summary><pre className="mt-3 whitespace-pre-wrap break-words font-sans">{diagnostic}</pre></details>
@@ -227,27 +227,27 @@ export default function Obras() {
       </div>}
 
       {isFormOpen && (
-        <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+        <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow-sm border border-slate-200 p-6">
           <h3 className="text-lg font-medium text-slate-900 mb-4">
             {editingId ? 'Editar Obra' : 'Cadastrar Obra'}
           </h3>
           <fieldset disabled={isSubmitting} className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Nome da Obra *</label>
-              <input required maxLength={120} autoComplete="off" name="name" value={formData.name} onChange={handleInputChange} placeholder="Ex: OBRA RESIDENCIAL ALPHAVILLE" className="w-full px-3 py-2.5 sm:py-2 min-h-[44px] bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2bb2c8]" />
+              <input required maxLength={120} autoComplete="off" name="name" value={formData.name} onChange={handleInputChange} placeholder="Ex: OBRA RESIDENCIAL ALPHAVILLE" className="w-full px-3 py-2.5 sm:py-2 min-h-[44px] bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1d5fd1]" />
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">CNO da Obra</label>
-              <input maxLength={30} autoComplete="off" name="cno" value={formData.cno} onChange={handleInputChange} placeholder="Ex: 90.012.34567/89" className="w-full px-3 py-2.5 sm:py-2 min-h-[44px] bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2bb2c8]" />
+              <input maxLength={30} autoComplete="off" name="cno" value={formData.cno} onChange={handleInputChange} placeholder="Ex: 90.012.34567/89" className="w-full px-3 py-2.5 sm:py-2 min-h-[44px] bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1d5fd1]" />
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Endereço da Obra</label>
-              <input maxLength={200} autoComplete="off" name="address" value={formData.address} onChange={handleInputChange} placeholder="Ex: RUA DAS FLORES, 123" className="w-full px-3 py-2.5 sm:py-2 min-h-[44px] bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2bb2c8]" />
+              <input maxLength={200} autoComplete="off" name="address" value={formData.address} onChange={handleInputChange} placeholder="Ex: RUA DAS FLORES, 123" className="w-full px-3 py-2.5 sm:py-2 min-h-[44px] bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1d5fd1]" />
             </div>
           </fieldset>
           <div className="flex justify-end gap-3">
             <button type="button" disabled={isSubmitting} onClick={resetForm} className="px-4 py-2 text-slate-600 font-medium hover:bg-slate-100 rounded-lg transition-colors">Cancelar</button>
-            <button type="submit" disabled={isSubmitting} className="px-6 py-2 bg-[#2bb2c8] text-white rounded-lg font-medium hover:bg-[#2198ac] transition-colors disabled:opacity-70">
+            <button type="submit" disabled={isSubmitting} className="px-6 py-2 bg-[#1d5fd1] text-white rounded-lg font-medium hover:bg-[#164eb0] transition-colors disabled:opacity-70">
               {isSubmitting ? 'Salvando...' : 'Salvar'}
             </button>
           </div>
@@ -256,15 +256,15 @@ export default function Obras() {
 
       {loading ? (
         <div className="flex justify-center items-center py-12">
-          <div className="w-8 h-8 border-4 border-slate-200 border-t-[#2bb2c8] rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-slate-200 border-t-[#1d5fd1] rounded-full animate-spin" />
         </div>
       ) : listError ? null : obras.length === 0 ? (
-        <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-12 text-center">
+        <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-12 text-center">
           <Building2 className="w-12 h-12 text-slate-300 mx-auto mb-3" />
           <p className="text-slate-600 font-medium">Nenhuma obra cadastrada.</p>
         </div>
       ) : (
-        <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
               <thead className="bg-slate-50 text-slate-500 font-medium border-b border-slate-200">

@@ -150,7 +150,7 @@ export default function TemporaryAssignments({ employeeId, hasUnsavedChanges = f
       {loadError && <div role="alert" className="p-4 rounded-lg bg-red-50 text-red-800">{loadError}<button type="button" className="secondary-action ml-2" onClick={load}>Tentar novamente</button></div>}
       {hasUnsavedChanges && <p role="status" className="p-4 bg-amber-50 text-amber-900">Há alterações cadastrais não salvas. Salve o cadastro antes de autorizar o período.</p>}
       <div className="flex justify-between items-end gap-3"><div><h2 className="text-2xl font-semibold tracking-tight text-slate-900">Funcionários flutuantes</h2><p className="text-sm text-slate-500 mt-1">Autorize o atendimento temporário sem alterar a obra de vínculo.</p></div>{isAdmin && !formOpen && <button onClick={() => setFormOpen(true)} className="primary-action"><Plus />Nova alocação</button>}</div>
-      {isAdmin && formOpen && <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6">
+      {isAdmin && formOpen && <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow-sm border border-slate-200 p-5 sm:p-6">
         <h3 className="text-lg font-semibold text-slate-900 mb-4">Alocação temporária</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {!employeeId && <div><label className="field-label">Funcionário *</label><select required value={form.employeeId} onChange={event => setForm(current => ({ ...current, employeeId: event.target.value }))} className="field-control"><option value="">Selecione...</option>{employees.map(employee => <option key={employee.id} value={employee.id}>{employee.name} — vínculo: {employee.obraName}</option>)}</select></div>}

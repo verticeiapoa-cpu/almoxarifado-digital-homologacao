@@ -95,7 +95,7 @@ export const SignaturePad = forwardRef<SignaturePadRef, SignaturePadProps>(
           ref={wrapperRef}
           className={cn(
             "relative w-full h-48 bg-slate-50 border rounded-lg overflow-hidden touch-none",
-            error ? "border-red-500 ring-1 ring-red-500" : "border-slate-300 focus-within:border-[#2bb2c8] focus-within:ring-1 focus-within:ring-[#2bb2c8]"
+            error ? "border-red-500 ring-1 ring-red-500" : "border-slate-300 focus-within:border-[#1d5fd1] focus-within:ring-1 focus-within:ring-[#1d5fd1]"
           )}
         >
           <SignatureCanvas

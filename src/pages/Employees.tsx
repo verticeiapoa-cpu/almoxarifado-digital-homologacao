@@ -203,7 +203,7 @@ export default function Employees() {
           <div className="flex items-center gap-3">
             <h2 className="text-2xl font-semibold tracking-tight text-slate-900">Funcionários</h2>
             {activeObra && (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-cyan-100 text-cyan-800">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">
                 <Building2 className="w-3 h-3" /> {activeObra.name}
               </span>
             )}
@@ -213,7 +213,7 @@ export default function Employees() {
         {!isFormOpen && (
           <button 
             onClick={openForm}
-            className="flex items-center gap-2 px-4 py-2 bg-[#2bb2c8] text-white rounded-lg font-medium hover:bg-[#2198ac] transition-colors shadow-sm self-start sm:self-auto"
+            className="flex items-center gap-2 px-4 py-2 bg-[#1d5fd1] text-white rounded-lg font-medium hover:bg-[#164eb0] transition-colors shadow-sm self-start sm:self-auto"
           >
             <Plus className="w-4 h-4" />
             Novo Funcionário
@@ -224,7 +224,7 @@ export default function Employees() {
       {savedMessage && <p role="status" className="p-3 rounded-lg bg-emerald-50 text-emerald-800">{savedMessage}</p>}
       {loadError && <div role="alert" className="p-4 rounded-lg bg-red-50 text-red-800">{loadError}<button type="button" onClick={fetchData} className="secondary-action ml-2">Tentar novamente</button></div>}
       {isFormOpen && (
-        <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+        <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow-sm border border-slate-200 p-6">
           <h3 className="text-lg font-medium text-slate-900 mb-4">
             {editingId ? 'Editar Funcionário' : 'Cadastrar Funcionário'}
           </h3>
@@ -232,22 +232,22 @@ export default function Employees() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
             <div className="md:col-span-2">
               <label htmlFor="employee-name" className="block text-sm font-medium text-slate-700 mb-1">Nome Completo *</label>
-              <input id="employee-name" required maxLength={100} aria-invalid={!!formErrors.name} aria-describedby={formErrors.name ? 'employee-name-error' : undefined} name="name" value={formData.name} onChange={handleInputChange} className="w-full px-3 py-2.5 sm:py-2 min-h-[44px] bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2bb2c8]" />
+              <input id="employee-name" required maxLength={100} aria-invalid={!!formErrors.name} aria-describedby={formErrors.name ? 'employee-name-error' : undefined} name="name" value={formData.name} onChange={handleInputChange} className="w-full px-3 py-2.5 sm:py-2 min-h-[44px] bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1d5fd1]" />
               {formErrors.name && <p id="employee-name-error" className="mt-1 text-sm text-red-700">{formErrors.name}</p>}
             </div>
             <div>
               <label htmlFor="employee-cpf" className="block text-sm font-medium text-slate-700 mb-1">CPF *</label>
-              <input id="employee-cpf" required maxLength={14} inputMode="numeric" autoComplete="off" aria-invalid={!!formErrors.cpf} aria-describedby={formErrors.cpf ? 'employee-cpf-error' : undefined} name="cpf" value={formData.cpf} onChange={handleInputChange} className="w-full px-3 py-2.5 sm:py-2 min-h-[44px] bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2bb2c8]" />
+              <input id="employee-cpf" required maxLength={14} inputMode="numeric" autoComplete="off" aria-invalid={!!formErrors.cpf} aria-describedby={formErrors.cpf ? 'employee-cpf-error' : undefined} name="cpf" value={formData.cpf} onChange={handleInputChange} className="w-full px-3 py-2.5 sm:py-2 min-h-[44px] bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1d5fd1]" />
               {formErrors.cpf && <p id="employee-cpf-error" className="mt-1 text-sm text-red-700">{formErrors.cpf}</p>}
             </div>
             <div>
               <label htmlFor="employee-job" className="block text-sm font-medium text-slate-700 mb-1">Cargo *</label>
-              <input id="employee-job" required maxLength={100} aria-invalid={!!formErrors.jobTitle} name="jobTitle" value={formData.jobTitle} onChange={handleInputChange} className="w-full px-3 py-2.5 sm:py-2 min-h-[44px] bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2bb2c8]" />
+              <input id="employee-job" required maxLength={100} aria-invalid={!!formErrors.jobTitle} name="jobTitle" value={formData.jobTitle} onChange={handleInputChange} className="w-full px-3 py-2.5 sm:py-2 min-h-[44px] bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1d5fd1]" />
               {formErrors.jobTitle && <p className="mt-1 text-sm text-red-700">{formErrors.jobTitle}</p>}
             </div>
             <div>
               <label htmlFor="employee-obra" className="block text-sm font-medium text-slate-700 mb-1">Obra de vínculo / CNO *</label>
-              <select id="employee-obra" required aria-invalid={!!formErrors.obraId} name="obraId" value={formData.obraId} onChange={handleInputChange} className="w-full px-3 py-2.5 sm:py-2 min-h-[44px] bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2bb2c8]">
+              <select id="employee-obra" required aria-invalid={!!formErrors.obraId} name="obraId" value={formData.obraId} onChange={handleInputChange} className="w-full px-3 py-2.5 sm:py-2 min-h-[44px] bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1d5fd1]">
                 <option value="">Selecione a obra...</option>
                 {obras.map(obra => (
                   <option key={obra.id} value={obra.id}>{obra.name}</option>
@@ -257,14 +257,14 @@ export default function Employees() {
             </div>
             <div className="flex items-center mt-6">
               <label className="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" name="isOutsourced" checked={formData.isOutsourced} onChange={handleInputChange} className="w-4 h-4 text-[#2bb2c8] border-slate-300 rounded focus:ring-[#2bb2c8]" />
+                <input type="checkbox" name="isOutsourced" checked={formData.isOutsourced} onChange={handleInputChange} className="w-4 h-4 text-[#1d5fd1] border-slate-300 rounded focus:ring-[#1d5fd1]" />
                 <span className="text-sm font-medium text-slate-700">Funcionário Terceirizado?</span>
               </label>
             </div>
           </div>
           <div className="flex justify-end gap-3">
             <button type="button" onClick={resetForm} className="px-4 py-2 text-slate-600 font-medium hover:bg-slate-100 rounded-lg transition-colors">Cancelar</button>
-            <button type="submit" disabled={isSubmitting} className="px-6 py-2 bg-[#2bb2c8] text-white rounded-lg font-medium hover:bg-[#2198ac] transition-colors disabled:opacity-70">
+            <button type="submit" disabled={isSubmitting} className="px-6 py-2 bg-[#1d5fd1] text-white rounded-lg font-medium hover:bg-[#164eb0] transition-colors disabled:opacity-70">
               {isSubmitting ? 'Salvando...' : 'Salvar'}
             </button>
           </div>
@@ -275,10 +275,10 @@ export default function Employees() {
 
       {loading ? (
         <div className="flex justify-center items-center py-12">
-          <div className="w-8 h-8 border-4 border-slate-200 border-t-[#2bb2c8] rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-slate-200 border-t-[#1d5fd1] rounded-full animate-spin" />
         </div>
       ) : loadError ? null : displayedEmployees.length === 0 ? (
-        <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-12 text-center">
+        <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-12 text-center">
           <Users className="w-12 h-12 text-slate-300 mx-auto mb-3" />
           <p className="text-slate-600 font-medium">Nenhum funcionário encontrado.</p>
           {activeObra && (
@@ -286,7 +286,7 @@ export default function Employees() {
           )}
         </div>
       ) : (
-        <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
               <thead className="bg-slate-50 text-slate-500 font-medium border-b border-slate-200">
